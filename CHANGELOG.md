@@ -4,6 +4,13 @@ All notable changes to BeNGy will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-31
+
+### Changed
+
+- **Settings are kept in another folder**: Yours are copied there the first time this version starts.
+- **Smaller Windows downloads**: The installers and the portable zip no longer contain debug files.
+
 ## [1.1.5] - 2026-12-24
 
 ### Added

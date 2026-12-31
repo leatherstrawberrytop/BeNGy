@@ -16,7 +16,7 @@
 
     <ApplicationId>io.github.leatherstrawberrytop.BeNGy</ApplicationId>
     <ApplicationTitle>BeNGy</ApplicationTitle>
-    <ApplicationDisplayVersion>1.1.5</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>1.1.6</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
 
