@@ -52,4 +52,40 @@ public sealed class LegacySettingsMigrationTests : IDisposable
         Assert.False(LegacySettingsMigration.CopyIfMissing(Legacy, Current));
         Assert.False(File.Exists(Current));
     }
+
+    [Fact]
+    public void FindsTheSettings_InAnotherPublishersFolder()
+    {
+        var earlier = Path.Combine(_root, "Someone", "Someone.BeNGy", "Settings", "preferences.dat");
+        Write(earlier, LegacyJson);
+
+        Assert.Equal(earlier, LegacySettingsMigration.FindEarlier(_root, Current));
+    }
+
+    [Fact]
+    public void TakesTheNewestSettings_WhenSeveralVersionsLeftTheirs()
+    {
+        var first = LegacySettingsMigration.LegacyPreferencesPath(_root);
+        var second = Path.Combine(_root, "Someone", "Someone.BeNGy", "Settings", "preferences.dat");
+        Write(first, "{}");
+        Write(second, LegacyJson);
+        File.SetLastWriteTimeUtc(first, new DateTime(2026, 11, 20, 0, 0, 0, DateTimeKind.Utc));
+        File.SetLastWriteTimeUtc(second, new DateTime(2026, 12, 20, 0, 0, 0, DateTimeKind.Utc));
+
+        Assert.Equal(second, LegacySettingsMigration.FindEarlier(_root, Current));
+    }
+
+    [Fact]
+    public void FindsNothing_InOtherAppsFoldersOrItsOwn()
+    {
+        Write(Current, LegacyJson);
+        Write(Path.Combine(_root, "Someone", "Someone.Else", "Settings", "preferences.dat"), LegacyJson);
+        Write(Path.Combine(_root, "Someone", "Other.BeNGy", "Settings", "preferences.dat"), LegacyJson);
+
+        Assert.Null(LegacySettingsMigration.FindEarlier(_root, Current));
+    }
+
+    [Fact]
+    public void FindsNothing_WithoutTheFolder() =>
+        Assert.Null(LegacySettingsMigration.FindEarlier(Path.Combine(_root, "missing"), Current));
 }

@@ -34,15 +34,17 @@ public static class MauiProgram
 			try
 			{
 				// MAUI's own path for unpackaged Preferences (UnpackagedPreferencesImplementation).
-				LegacySettingsMigration.CopyIfMissing(
-					LegacySettingsMigration.LegacyPreferencesPath,
-					Path.Combine(FileSystem.AppDataDirectory, "..", "Settings", "preferences.dat"));
+				var current = Path.Combine(FileSystem.AppDataDirectory, "..", "Settings", "preferences.dat");
+				var earlier = File.Exists(current) ? null : LegacySettingsMigration.FindEarlier(
+					Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), current);
+				if (earlier is not null)
+					LegacySettingsMigration.CopyIfMissing(earlier, current);
 			}
 			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 			{
 				// Settings start fresh, as they would have without the copy;
 				// not worth refusing to start over.
-				System.Diagnostics.Debug.WriteLine($"Could not carry over 1.1.1 settings: {ex}");
+				System.Diagnostics.Debug.WriteLine($"Could not carry over the earlier settings: {ex}");
 			}
 		}
 #endif
