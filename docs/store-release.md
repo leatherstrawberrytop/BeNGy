@@ -35,9 +35,8 @@ files build reputation. A code-signing certificate removes that.
 
 ## Microsoft Store (first submission)
 
-BeNGy has been live since 1.1.2 (published 2026-12-10): Store ID `store-id`,
-[apps.microsoft.com/detail/store-id](https://apps.microsoft.com/detail/store-id).
-The steps below are how it got there.
+On hold: the listing waits for a developer account of this project. The steps
+below were tried with 1.1.2 to 1.1.5 and work.
 
 1. **Account.** Register as an individual developer at
    [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com). It's free
@@ -46,15 +45,16 @@ The steps below are how it got there.
 2. **Reserve the name.** In Partner Center, create a new **MSIX or PWA app**
    and reserve "BeNGy".
 3. **Identity.** Product management > Product identity gives three values, set in
-   `src\BeNGy\Platforms\Windows\Package.appxmanifest` (done for BeNGy):
+   `src\BeNGy\Platforms\Windows\Package.appxmanifest` (placeholders for now):
    - `Package/Identity/Name`: `leatherstrawberrytop.BeNGy`
    - `Package/Identity/Publisher`: `CN=00000000-0000-0000-0000-000000000000`
    - `PublisherDisplayName`: `leatherstrawberrytop`
 
    The MAUI build also names the unpackaged app's settings folder after these
    (`%LocalAppData%\<PublisherDisplayName>\<Name>`), so changing them moved
-   it: `Helpers\LegacySettingsMigration.cs` copies 1.1.1's settings over.
-   Changing them again needs the same.
+   it: `Helpers\LegacySettingsMigration.cs` copies the settings of an earlier
+   version over. It finds them as long as the folder is
+   `<PublisherDisplayName>\<PublisherDisplayName>.BeNGy`.
 4. **Build.** Run `powershell -File tools\packaging\build-release.ps1 -Msix`. The
    `.msix` is unsigned on purpose: the Store signs it.
 5. **Test the packaged build** before submitting:

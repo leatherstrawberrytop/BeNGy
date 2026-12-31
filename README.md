@@ -2,9 +2,7 @@
 
 A lightweight Windows desktop utility that helps developers generate consistently formatted Git branch names instantly. Press **Ctrl+Shift+B** from any application, enter your ticket number and description, and get a ready-to-use branch name copied to your clipboard.
 
-<a href="https://apps.microsoft.com/detail/store-id?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a>
-
-**Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/store-id), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab the installer, the MSI, or the portable zip from [the latest release](https://github.com/leatherstrawberrytop/BeNGy/releases/latest): `x64` for most PCs, `arm64` for Windows on Arm. It runs on Windows 10 (version 2004 or later) and Windows 11, and needs nothing else installed.
+**Download:** get it from [getbengy.vercel.app](https://getbengy.vercel.app), or grab the installer, the MSI, or the portable zip from [the latest release](https://github.com/leatherstrawberrytop/BeNGy/releases/latest): `x64` for most PCs, `arm64` for Windows on Arm. It runs on Windows 10 (version 2004 or later) and Windows 11, and needs nothing else installed.
 
 With [Scoop](https://scoop.sh): `scoop install https://raw.githubusercontent.com/leatherstrawberrytop/BeNGy/main/packaging/scoop/bengy.json`
 

@@ -33,8 +33,8 @@ the long list, with what each one would take and what is already done.
 | Where | Platform | Notes | Status |
 |---|---|---|---|
 | GitHub Releases | Windows, Linux | Setup.exe, MSI, portable zip; .deb, .rpm, .tar.gz | Shipped |
-| Microsoft Store | Windows | Store ID store-id | Shipped |
-| winget (`msstore` source) | Windows | Comes with the Store listing | Shipped |
+| Microsoft Store | Windows | The package builds with `-Msix`; the listing waits for a developer account of this project | On hold |
+| winget (`msstore` source) | Windows | Comes with the Store listing | On hold |
 | winget (`winget-pkgs` manifest for the installer) | Windows | A pull request per release; `tools/packaging/package-managers.ps1` writes the manifest, `package-managers.yml` tries it | In progress |
 | Scoop | Windows | The manifest is written by the same script and installed from its address in this repository. Scoop's main bucket wants 500 stars | Shipped |
 | Chocolatey | Windows | A package pointing at the MSI | Candidate |
