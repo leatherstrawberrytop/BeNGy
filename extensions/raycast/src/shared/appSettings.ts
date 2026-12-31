@@ -9,7 +9,10 @@ import type { Settings } from "./settings";
 export function appSettingsPath(platform: string, env: NodeJS.ProcessEnv, home: string): string | undefined {
   switch (platform) {
     case "win32":
-      return env.LOCALAPPDATA && join(env.LOCALAPPDATA, "leatherstrawberrytop", "leatherstrawberrytop.BeNGy", "Settings", "preferences.dat");
+      return (
+        env.LOCALAPPDATA &&
+        join(env.LOCALAPPDATA, "leatherstrawberrytop", "leatherstrawberrytop.BeNGy", "Settings", "preferences.dat")
+      );
     case "darwin":
       return join(home, "Library", "Application Support", "BeNGy", "settings.json");
     default: {
