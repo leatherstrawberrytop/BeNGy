@@ -74,6 +74,14 @@ function Assert-Architecture([string]$file, [string]$expected) {
     if ($actual -ne $expected) { throw ("{0} is built for {1} (0x{2:X4}), expected {3}" -f $file, $actual, $machine, $expected) }
 }
 
+# Nothing we compile may carry the name of the person who built it.
+function Assert-NoUserName([string]$file) {
+    $text = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($file))
+    foreach ($form in $text, $text.Replace("`0", '')) {
+        if ($form.IndexOf($env:USERNAME, [StringComparison]::OrdinalIgnoreCase) -ge 0) { throw "$file contains the user name of this PC" }
+    }
+}
+
 function Get-MsiProperty([string]$msi, [string]$query) {
     $installer = New-Object -ComObject WindowsInstaller.Installer
     # A plain string: COM late binding rejects Join-Path's PSObject-wrapped one.
@@ -107,6 +115,9 @@ foreach ($cpu in $Arch) {
     if ($dllVersion -ne "$version.0") { throw "BeNGy.dll is file version '$dllVersion', expected $version.0" }
     'BeNGy.exe', 'coreclr.dll', 'Microsoft.WindowsAppRuntime.dll' |
         ForEach-Object { Assert-Architecture (Join-Path $publish $_) $cpu }
+    # Debug files name the folders of this PC, the user's included. The Linux
+    # packages leave them out too.
+    Get-ChildItem $publish -Recurse -Filter '*.pdb' | Remove-Item
 
     # The bengy command, in a folder of its own: bengy.exe and BeNGy.exe are the
     # same name on Windows. git runs git-bengy.exe for "git bengy".
@@ -131,6 +142,7 @@ foreach ($cpu in $Arch) {
     Assert-Architecture $built $cpu
     Assert-Version "bengy.exe ($cpu)" (Get-Item $built).VersionInfo.ProductVersion
     'bengy.exe', 'git-bengy.exe' | ForEach-Object { Copy-Item $built (Join-Path $cli $_) }
+    Get-ChildItem $publish -Recurse -File -Filter '*bengy*' | ForEach-Object { Assert-NoUserName $_.FullName }
 
     Write-Host "== Portable zip ($cpu)"
     [IO.Compression.ZipFile]::CreateFromDirectory(
