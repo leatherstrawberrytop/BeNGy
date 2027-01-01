@@ -1,16 +1,16 @@
 {
-    "version": "1.1.5",
+    "version": "1.1.6",
     "description": "Turns a ticket and a title into a Git branch name in your team's format.",
     "homepage": "https://getbengy.vercel.app",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/leatherstrawberrytop/BeNGy/releases/download/v1.1.5/BeNGy-x64-portable.zip",
-            "hash": "3891242def5924660c1554b8ecbc3180637da517113546b2a040b5248bca229a"
+            "url": "https://github.com/leatherstrawberrytop/BeNGy/releases/download/v1.1.6/BeNGy-x64-portable.zip",
+            "hash": "415b41504284815d913a73880947ccb709579c43147925895374e2c99a2e49aa"
         },
         "arm64": {
-            "url": "https://github.com/leatherstrawberrytop/BeNGy/releases/download/v1.1.5/BeNGy-arm64-portable.zip",
-            "hash": "581d272ee91af5e01f1d612f27455977228525f270bfc937c359db68651e51d3"
+            "url": "https://github.com/leatherstrawberrytop/BeNGy/releases/download/v1.1.6/BeNGy-arm64-portable.zip",
+            "hash": "8b41a81c0144492fdc704cb7eec8c888ea5888bc794d6cdc3b9c29aaff489c09"
         }
     },
     "bin": [
