@@ -38,7 +38,8 @@ for lang in "${languages[@]}"; do
 
     # The palette is a normal-level panel; the status item lives in layer 25.
     shown=
-    for second in $(seq 30); do
+    # The first start on a fresh machine is slow: once it took more than 30 s.
+    for second in $(seq 120); do
         sleep 1
         kill -0 "$pid" 2>/dev/null || break
         if "$windows" | grep -q '^layer 3 '; then shown=$second; break; fi
@@ -54,7 +55,7 @@ for lang in "${languages[@]}"; do
     if [ -n "$shown" ]; then
         echo "ok   [$lang]: the palette opened after ${shown} s"
     else
-        echo "FAIL [$lang]: no palette within 30 s"
+        echo "FAIL [$lang]: no palette within 120 s"
         failures=$((failures + 1))
     fi
     sleep 1
